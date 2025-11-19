@@ -1,5 +1,5 @@
 #include <gtest/gtest.h>
-#include "MST_Edge.hpp"
+#include "classes/MST_Edge.hpp"
 
 /**
  * Test suite for MST_Edge class

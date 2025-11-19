@@ -1,6 +1,6 @@
 #pragma once
-#include "MST_Edge.hpp"
-#include "MST_Node.hpp"
+#include "classes/MST_Edge.hpp"
+#include "classes/MST_Node.hpp"
 #include <vector>
 #include <unordered_map>
 #include <algorithm>

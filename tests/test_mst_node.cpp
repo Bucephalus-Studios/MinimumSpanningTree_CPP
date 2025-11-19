@@ -1,5 +1,5 @@
 #include <gtest/gtest.h>
-#include "MST_Node.hpp"
+#include "classes/MST_Node.hpp"
 #include <tuple>
 
 /**

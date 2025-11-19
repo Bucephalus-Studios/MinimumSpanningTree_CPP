@@ -46,7 +46,7 @@ std::vector<MST_Node<double>> generateGridNodes(size_t gridSize)
 }
 
 // Benchmark Kruskal's algorithm with small node sets
-static void BM_Kruskal_Small_10(benchmark::State& state)
+static void Kruskal_Small_10(benchmark::State& state)
 {
     auto nodes = generateRandomNodes(10);
     for (auto _ : state)
@@ -56,9 +56,9 @@ static void BM_Kruskal_Small_10(benchmark::State& state)
     }
     state.SetComplexityN(10);
 }
-BENCHMARK(BM_Kruskal_Small_10);
+BENCHMARK(Kruskal_Small_10);
 
-static void BM_Kruskal_Small_20(benchmark::State& state)
+static void Kruskal_Small_20(benchmark::State& state)
 {
     auto nodes = generateRandomNodes(20);
     for (auto _ : state)
@@ -68,10 +68,10 @@ static void BM_Kruskal_Small_20(benchmark::State& state)
     }
     state.SetComplexityN(20);
 }
-BENCHMARK(BM_Kruskal_Small_20);
+BENCHMARK(Kruskal_Small_20);
 
 // Benchmark Kruskal's algorithm with medium node sets
-static void BM_Kruskal_Medium_50(benchmark::State& state)
+static void Kruskal_Medium_50(benchmark::State& state)
 {
     auto nodes = generateRandomNodes(50);
     for (auto _ : state)
@@ -81,9 +81,9 @@ static void BM_Kruskal_Medium_50(benchmark::State& state)
     }
     state.SetComplexityN(50);
 }
-BENCHMARK(BM_Kruskal_Medium_50);
+BENCHMARK(Kruskal_Medium_50);
 
-static void BM_Kruskal_Medium_100(benchmark::State& state)
+static void Kruskal_Medium_100(benchmark::State& state)
 {
     auto nodes = generateRandomNodes(100);
     for (auto _ : state)
@@ -93,10 +93,10 @@ static void BM_Kruskal_Medium_100(benchmark::State& state)
     }
     state.SetComplexityN(100);
 }
-BENCHMARK(BM_Kruskal_Medium_100);
+BENCHMARK(Kruskal_Medium_100);
 
 // Benchmark Kruskal's algorithm with larger node sets
-static void BM_Kruskal_Large_200(benchmark::State& state)
+static void Kruskal_Large_200(benchmark::State& state)
 {
     auto nodes = generateRandomNodes(200);
     for (auto _ : state)
@@ -106,9 +106,9 @@ static void BM_Kruskal_Large_200(benchmark::State& state)
     }
     state.SetComplexityN(200);
 }
-BENCHMARK(BM_Kruskal_Large_200);
+BENCHMARK(Kruskal_Large_200);
 
-static void BM_Kruskal_Large_500(benchmark::State& state)
+static void Kruskal_Large_500(benchmark::State& state)
 {
     auto nodes = generateRandomNodes(500);
     for (auto _ : state)
@@ -118,10 +118,10 @@ static void BM_Kruskal_Large_500(benchmark::State& state)
     }
     state.SetComplexityN(500);
 }
-BENCHMARK(BM_Kruskal_Large_500);
+BENCHMARK(Kruskal_Large_500);
 
 // Benchmark with varying node counts for complexity analysis
-static void BM_Kruskal_Scalability(benchmark::State& state)
+static void Kruskal_Scalability(benchmark::State& state)
 {
     auto nodes = generateRandomNodes(state.range(0));
     for (auto _ : state)
@@ -131,13 +131,13 @@ static void BM_Kruskal_Scalability(benchmark::State& state)
     }
     state.SetComplexityN(state.range(0));
 }
-BENCHMARK(BM_Kruskal_Scalability)
+BENCHMARK(Kruskal_Scalability)
     ->RangeMultiplier(2)
     ->Range(8, 256)
     ->Complexity(benchmark::oNLogN);
 
 // Benchmark grid configurations (dense graphs)
-static void BM_Kruskal_Grid_5x5(benchmark::State& state)
+static void Kruskal_Grid_5x5(benchmark::State& state)
 {
     auto nodes = generateGridNodes(5);
     for (auto _ : state)
@@ -147,9 +147,9 @@ static void BM_Kruskal_Grid_5x5(benchmark::State& state)
     }
     state.SetComplexityN(25);
 }
-BENCHMARK(BM_Kruskal_Grid_5x5);
+BENCHMARK(Kruskal_Grid_5x5);
 
-static void BM_Kruskal_Grid_10x10(benchmark::State& state)
+static void Kruskal_Grid_10x10(benchmark::State& state)
 {
     auto nodes = generateGridNodes(10);
     for (auto _ : state)
@@ -159,10 +159,10 @@ static void BM_Kruskal_Grid_10x10(benchmark::State& state)
     }
     state.SetComplexityN(100);
 }
-BENCHMARK(BM_Kruskal_Grid_10x10);
+BENCHMARK(Kruskal_Grid_10x10);
 
 // Benchmark distance calculation
-static void BM_DistanceCalculation(benchmark::State& state)
+static void DistanceCalculation(benchmark::State& state)
 {
     std::tuple<double, double> pos1 = std::make_tuple(10.5, 20.3);
     std::tuple<double, double> pos2 = std::make_tuple(30.7, 40.1);
@@ -173,10 +173,10 @@ static void BM_DistanceCalculation(benchmark::State& state)
         benchmark::DoNotOptimize(dist);
     }
 }
-BENCHMARK(BM_DistanceCalculation);
+BENCHMARK(DistanceCalculation);
 
 // Benchmark edge generation and sorting
-static void BM_EdgeGeneration(benchmark::State& state)
+static void EdgeGeneration(benchmark::State& state)
 {
     auto nodes = generateRandomNodes(state.range(0));
     for (auto _ : state)
@@ -186,13 +186,13 @@ static void BM_EdgeGeneration(benchmark::State& state)
     }
     state.SetComplexityN(state.range(0));
 }
-BENCHMARK(BM_EdgeGeneration)
+BENCHMARK(EdgeGeneration)
     ->RangeMultiplier(2)
     ->Range(8, 128)
     ->Complexity(benchmark::oN);
 
 // Benchmark UnionFind operations
-static void BM_UnionFind_Operations(benchmark::State& state)
+static void UnionFind_Operations(benchmark::State& state)
 {
     const int n = state.range(0);
 
@@ -221,7 +221,7 @@ static void BM_UnionFind_Operations(benchmark::State& state)
     }
     state.SetComplexityN(state.range(0));
 }
-BENCHMARK(BM_UnionFind_Operations)
+BENCHMARK(UnionFind_Operations)
     ->RangeMultiplier(2)
     ->Range(8, 512)
     ->Complexity(benchmark::oN);
